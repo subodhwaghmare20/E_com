@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Go Kart - Checkout</title>
+    <link rel="shortcut icon" href="./Assets/ChatGPT Image Jun 23, 2025, 12_35_48 PM.png" type="image/x-icon">
+    <link rel="stylesheet" href="checkout.css">
+</head>
+
+<body>
+    <nav>
+        <div id="Logo"><img src="/Assets/file_00000000f958622f8f643781e06f477c.png" alt=""></div>
+        <div id="link">
+            <div class="box"><a href="Home.html">Home</a></div>
+            <div class="box box1">
+                <i class="fa-solid fa-magnifying-glass black"></i>
+                <input type="search" placeholder="Search is disabled here" id="searchProduct" disabled>
+            </div>
+            <div class="box"><a href="./cart.html"><i class="fa-solid fa-cart-shopping"></i><span class="cart-badge"
+                        id="cartBadge" style="display:none;">0</span></a></div>
+        </div>
+    </nav>
+
+    <div class="checkout-container">
+        <div class="checkout-header">
+            <h1><i class="fa-solid fa-credit-card"></i> Checkout</h1>
+            <p>Complete your purchase</p>
+        </div>
+
+        <div class="checkout-content">
+            <div class="checkout-form">
+                <div class="form-section">
+                    <h2><i class="fa-solid fa-user"></i> Shipping Information</h2>
+                    <form id="shippingForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <input type="text" id="address" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input type="text" id="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="state">State</label>
+                                <input type="text" id="state" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="zipCode">ZIP Code</label>
+                            <input type="text" id="zipCode" required>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="form-section">
+                    <h2><i class="fa-solid fa-credit-card"></i> Payment Information</h2>
+                    <form id="paymentForm">
+                        <div class="form-group">
+                            <label for="cardNumber">Card Number</label>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiry">Expiry Date</label>
+                                <input type="text" id="expiry" placeholder="MM/YY" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input type="text" id="cvv" placeholder="123" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="cardName">Name on Card</label>
+                            <input type="text" id="cardName" required>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="order-summary">
+                <h2><i class="fa-solid fa-receipt"></i> Order Summary</h2>
+                <div id="orderItems"></div>
+                <div class="summary-totals">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping:</span>
+                        <span id="shipping">₹50</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax:</span>
+                        <span id="tax">₹0</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="total">₹0</span>
+                    </div>
+                </div>
+                <button class="place-order-btn" onclick="placeOrder()">
+                    <i class="fa-solid fa-lock"></i> Place Order
+                </button>
+                <button class="back-to-cart-btn" onclick="backToCart()">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Cart
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="checkout.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="profile.css">
+    <title>Go Kart - My Profile</title>
+    <link rel="shortcut icon" href="./Assets/ChatGPT Image Jun 23, 2025, 12_35_48 PM.png" type="image/x-icon">
+</head>
+
+<body>
+    <nav>
+        <div id="Logo"><img src="/Assets/file_00000000f958622f8f643781e06f477c.png" alt=""></div>
+        <div id="link">
+            <div class="box"><a href="Home.html">Home</a></div>
+            <div class="box box1">
+                <i class="fa-solid fa-magnifying-glass black"></i>
+                <input type="search" placeholder="Search is disabled here" id="searchProduct" disabled>
+            </div>
+            <div class="box"><a href="./cart.html"><i class="fa-solid fa-cart-shopping"></i><span class="cart-badge"
+                        id="cartBadge" style="display:none;">0</span></a></div>
+            <div class="box user-menu">
+                <a href="#" id="userMenuToggle">
+                    <i class="fa-solid fa-user-circle"></i>
+                    <span class="user-name" id="userName">User</span>
+                </a>
+                <div class="dropdown-menu" id="userDropdown">
+                    <div class="dropdown-header">
+                        <i class="fa-solid fa-user-circle"></i>
+                        <span id="dropdownUserName">User</span>
+                    </div>
+                    <a href="profile.html" class="active"><i class="fa-solid fa-user"></i> My Profile</a>
+                    <a href="orders.html"><i class="fa-solid fa-shopping-bag"></i> My Orders</a>
+                    <a href="wishlist.html"><i class="fa-solid fa-heart"></i> Wishlist</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" onclick="logout()"><i class="fa-solid fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="profile-container">
+        <div class="profile-header">
+            <h1><i class="fa-solid fa-user-circle"></i> My Profile</h1>
+            <p>Manage your account information and preferences</p>
+        </div>
+
+        <div class="profile-content">
+            <div class="profile-sidebar">
+                <div class="profile-nav">
+                    <button class="nav-item active" data-tab="personal">
+                        <i class="fa-solid fa-user"></i> Personal Info
+                    </button>
+                    <button class="nav-item" data-tab="addresses">
+                        <i class="fa-solid fa-map-marker-alt"></i> Addresses
+                    </button>
+                    <button class="nav-item" data-tab="security">
+                        <i class="fa-solid fa-shield-alt"></i> Security
+                    </button>
+                    <button class="nav-item" data-tab="preferences">
+                        <i class="fa-solid fa-cog"></i> Preferences
+                    </button>
+                </div>
+            </div>
+
+            <div class="profile-main">
+                <!-- Personal Information Tab -->
+                <div class="tab-content active" id="personal">
+                    <div class="profile-card">
+                        <h2><i class="fa-solid fa-user"></i> Personal Information</h2>
+                        <form id="personalForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="profileFirstName">First Name</label>
+                                    <input type="text" id="profileFirstName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profileLastName">Last Name</label>
+                                    <input type="text" id="profileLastName" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="profileEmail">Email Address</label>
+                                <input type="email" id="profileEmail" required readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="profilePhone">Phone Number</label>
+                                <input type="tel" id="profilePhone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="profileDateOfBirth">Date of Birth</label>
+                                <input type="date" id="profileDateOfBirth">
+                            </div>
+                            <div class="form-group">
+                                <label for="profileGender">Gender</label>
+                                <select id="profileGender">
+                                    <option value="">Select Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                    <option value="prefer-not-to-say">Prefer not to say</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn-primary">
+                                <i class="fa-solid fa-save"></i> Save Changes
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Addresses Tab -->
+                <div class="tab-content" id="addresses">
+                    <div class="profile-card">
+                        <h2><i class="fa-solid fa-map-marker-alt"></i> Saved Addresses</h2>
+                        <div class="addresses-list" id="addressesList">
+                            <!-- Addresses will be loaded here -->
+                        </div>
+                        <button class="btn-secondary" onclick="addNewAddress()">
+                            <i class="fa-solid fa-plus"></i> Add New Address
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Security Tab -->
+                <div class="tab-content" id="security">
+                    <div class="profile-card">
+                        <h2><i class="fa-solid fa-shield-alt"></i> Security Settings</h2>
+                        <form id="passwordForm">
+                            <div class="form-group">
+                                <label for="currentPassword">Current Password</label>
+                                <input type="password" id="currentPassword" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newPassword">New Password</label>
+                                <input type="password" id="newPassword" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmNewPassword">Confirm New Password</label>
+                                <input type="password" id="confirmNewPassword" required>
+                            </div>
+                            <button type="submit" class="btn-primary">
+                                <i class="fa-solid fa-key"></i> Change Password
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Preferences Tab -->
+                <div class="tab-content" id="preferences">
+                    <div class="profile-card">
+                        <h2><i class="fa-solid fa-cog"></i> Account Preferences</h2>
+                        <div class="preferences-section">
+                            <h3>Email Notifications</h3>
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="orderUpdates">
+                                <span class="checkmark"></span>
+                                Order updates and tracking
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="promotionalEmails">
+                                <span class="checkmark"></span>
+                                Promotional emails and offers
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="newsletter">
+                                <span class="checkmark"></span>
+                                Newsletter subscription
+                            </label>
+                        </div>
+                        <div class="preferences-section">
+                            <h3>Privacy Settings</h3>
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="profileVisibility">
+                                <span class="checkmark"></span>
+                                Make profile visible to other users
+                            </label>
+                        </div>
+                        <button class="btn-primary" onclick="savePreferences()">
+                            <i class="fa-solid fa-save"></i> Save Preferences
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="profile.js"></script>
+</body>
+
+</html>
