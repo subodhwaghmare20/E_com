@@ -274,29 +274,113 @@
                 <div class="tab-content" id="inventory">
                     <div class="tab-header">
                         <h2>Inventory Management</h2>
-                        <button class="btn btn-primary" onclick="openInventoryModal()">
-                            <i class="fa-solid fa-plus"></i> Add Stock
-                        </button>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" onclick="openInventoryModal()">
+                                <i class="fa-solid fa-plus"></i> Add Stock
+                            </button>
+                            <button class="btn btn-secondary" onclick="openBulkInventoryModal()">
+                                <i class="fa-solid fa-upload"></i> Bulk Import
+                            </button>
+                            <button class="btn btn-secondary" onclick="exportInventory()">
+                                <i class="fa-solid fa-download"></i> Export
+                            </button>
+                        </div>
                     </div>
 
+                    <!-- Inventory Summary Cards -->
+                    <div class="inventory-summary">
+                        <div class="summary-card">
+                            <div class="summary-icon">
+                                <i class="fa-solid fa-boxes-stacked"></i>
+                            </div>
+                            <div class="summary-content">
+                                <h3 id="totalProducts">0</h3>
+                                <p>Total Products</p>
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-icon">
+                                <i class="fa-solid fa-warehouse"></i>
+                            </div>
+                            <div class="summary-content">
+                                <h3 id="totalStock">0</h3>
+                                <p>Total Stock</p>
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-icon">
+                                <i class="fa-solid fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="summary-content">
+                                <h3 id="lowStockCount">0</h3>
+                                <p>Low Stock</p>
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-icon">
+                                <i class="fa-solid fa-times-circle"></i>
+                            </div>
+                            <div class="summary-content">
+                                <h3 id="outOfStockCount">0</h3>
+                                <p>Out of Stock</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inventory Alerts -->
                     <div class="inventory-alerts">
                         <div class="alert alert-warning" id="lowStockAlert">
                             <i class="fa-solid fa-exclamation-triangle"></i>
                             <span id="lowStockCount">0</span> products are running low on stock
+                            <button class="btn btn-small btn-warning" onclick="viewLowStockProducts()">View All</button>
                         </div>
                         <div class="alert alert-danger" id="outOfStockAlert">
                             <i class="fa-solid fa-times-circle"></i>
                             <span id="outOfStockCount">0</span> products are out of stock
+                            <button class="btn btn-small btn-danger" onclick="viewOutOfStockProducts()">View
+                                All</button>
+                        </div>
+                        <div class="alert alert-info" id="reorderAlert" style="display: none;">
+                            <i class="fa-solid fa-shopping-cart"></i>
+                            <span id="reorderCount">0</span> products need reordering
+                            <button class="btn btn-small btn-info" onclick="viewReorderProducts()">View All</button>
                         </div>
                     </div>
 
+                    <!-- Inventory Filters -->
+                    <div class="inventory-filters">
+                        <div class="filter-group">
+                            <input type="text" id="inventorySearch" placeholder="Search products..."
+                                class="search-input">
+                            <select id="inventoryCategoryFilter" class="filter-select">
+                                <option value="">All Categories</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="clothing">Clothing</option>
+                                <option value="books">Books</option>
+                                <option value="home">Home & Garden</option>
+                            </select>
+                            <select id="inventoryStatusFilter" class="filter-select">
+                                <option value="">All Status</option>
+                                <option value="in-stock">In Stock</option>
+                                <option value="low-stock">Low Stock</option>
+                                <option value="out-of-stock">Out of Stock</option>
+                            </select>
+                            <button class="btn btn-secondary" onclick="refreshInventory()">
+                                <i class="fa-solid fa-refresh"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Inventory Table -->
                     <div class="inventory-table">
                         <table>
                             <thead>
                                 <tr>
                                     <th>Product</th>
+                                    <th>Category</th>
                                     <th>Current Stock</th>
                                     <th>Min Stock</th>
+                                    <th>Reorder Point</th>
                                     <th>Last Updated</th>
                                     <th>Status</th>
                                     <th>Actions</th>
@@ -306,6 +390,25 @@
                                 <!-- Inventory will be loaded here -->
                             </tbody>
                         </table>
+                    </div>
+
+                    <!-- Inventory Analytics -->
+                    <div class="inventory-analytics">
+                        <h3>Inventory Analytics</h3>
+                        <div class="analytics-grid">
+                            <div class="chart-container">
+                                <h4>Stock Levels by Category</h4>
+                                <div id="stockCategoryChart" class="chart-placeholder">
+                                    <p>Category stock chart will be displayed here</p>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <h4>Stock Movement (Last 30 Days)</h4>
+                                <div id="stockMovementChart" class="chart-placeholder">
+                                    <p>Stock movement chart will be displayed here</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -493,12 +596,104 @@
                         <input type="number" id="inventoryMinStock" value="10">
                     </div>
                 </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="inventoryReorderPoint">Reorder Point</label>
+                        <input type="number" id="inventoryReorderPoint" placeholder="Auto-calculated">
+                    </div>
+                    <div class="form-group">
+                        <label for="inventoryNotes">Notes</label>
+                        <input type="text" id="inventoryNotes" placeholder="Optional notes">
+                    </div>
+                </div>
                 <div class="modal-actions">
                     <button type="button" class="btn btn-secondary"
                         onclick="closeModal('inventoryModal')">Cancel</button>
                     <button type="submit" class="btn btn-primary">Update Inventory</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- Bulk Inventory Modal -->
+    <div class="modal" id="bulkInventoryModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>Bulk Inventory Import</h3>
+                <button class="modal-close" onclick="closeModal('bulkInventoryModal')">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+            </div>
+            <form id="bulkInventoryForm">
+                <div class="form-group">
+                    <label for="bulkInventoryFile">Upload CSV File</label>
+                    <input type="file" id="bulkInventoryFile" accept=".csv" required>
+                    <small>Download <a href="#" onclick="downloadInventoryTemplate()">CSV template</a> for
+                        reference</small>
+                </div>
+                <div class="form-group">
+                    <label for="bulkInventoryAction">Action</label>
+                    <select id="bulkInventoryAction" required>
+                        <option value="add">Add Stock</option>
+                        <option value="update">Update Stock</option>
+                        <option value="replace">Replace Stock</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="bulkInventoryNotes">Batch Notes</label>
+                    <textarea id="bulkInventoryNotes" rows="3" placeholder="Optional notes for this batch"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary"
+                        onclick="closeModal('bulkInventoryModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Import Inventory</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Inventory History Modal -->
+    <div class="modal" id="inventoryHistoryModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>Inventory History</h3>
+                <button class="modal-close" onclick="closeModal('inventoryHistoryModal')">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="history-filters">
+                    <select id="historyProductFilter">
+                        <option value="">All Products</option>
+                    </select>
+                    <select id="historyActionFilter">
+                        <option value="">All Actions</option>
+                        <option value="add">Stock Added</option>
+                        <option value="remove">Stock Removed</option>
+                        <option value="adjust">Stock Adjusted</option>
+                    </select>
+                    <input type="date" id="historyStartDate" class="date-input">
+                    <input type="date" id="historyEndDate" class="date-input">
+                </div>
+                <div class="history-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Product</th>
+                                <th>Action</th>
+                                <th>Quantity</th>
+                                <th>Previous Stock</th>
+                                <th>New Stock</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryHistoryTableBody">
+                            <!-- History will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </div>
 
