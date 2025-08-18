@@ -30,12 +30,14 @@ A beautiful, responsive, and feature-rich e-commerce website built with HTML, CS
 ## 📁 Project Structure
 
 ```
-E-Commarance WebSite/
+E_com/
 ├── Assets/                          # Images and static assets
 │   ├── file_00000000f958622f8f643781e06f477c.png
 │   ├── ChatGPT Image Jun 23, 2025, 12_35_48 PM.png
 │   ├── ChatGPT Image Jun 23, 2025, 12_40_36 PM.png
 │   └── images.png
+├── utils.js                         # Shared utilities (auth, cart, ui, price, nav, form)
+├── auth.js                          # Authentication system
 ├── Home.html                        # Main product catalog page
 ├── Home.css                         # Home page styling
 ├── Home.js                          # Home page functionality
@@ -51,19 +53,22 @@ E-Commarance WebSite/
 ├── order-confirmation.html          # Order confirmation page
 ├── order-confirmation.css           # Order confirmation styling
 ├── order-confirmation.js            # Order confirmation functionality
-├── login.html                       # User login page
-├── signup.html                      # User registration page
-├── auth.css                         # Authentication styling
-├── auth.js                          # Authentication functionality
-├── profile.html                     # User profile page
-├── profile.css                      # Profile page styling
-├── profile.js                       # Profile management
 ├── orders.html                      # Order history page
 ├── orders.css                       # Orders page styling
 ├── orders.js                        # Orders functionality
 ├── wishlist.html                    # Wishlist page
 ├── wishlist.css                     # Wishlist styling
 ├── wishlist.js                      # Wishlist functionality
+├── profile.html                     # User profile page
+├── profile.css                      # Profile page styling
+├── profile.js                       # Profile management
+├── admin-dashboard.html             # Admin dashboard (gated)
+├── admin-dashboard.css              # Admin dashboard styles
+├── admin-dashboard.js               # Admin dashboard logic
+├── 404.html                         # Error page
+├── STYLE_GUIDE.md                   # Coding standards
+├── CONSISTENCY_IMPROVEMENTS.md      # Consistency summary
+├── COLOR_SCHEME_UPDATE.md           # Color palette update
 └── README.md                        # Project documentation
 ```
 
@@ -89,15 +94,20 @@ For the best development experience:
 3. Start the local server
 4. Access the site at `http://localhost:5500`
 
+Admin access:
+
+- Sign up or log in with `admin@gokart.com`
+- Use the Admin Panel link on the home page (visible to admin) or open `admin-dashboard.html`
+
 ## 🎨 Design System
 
 ### Colors
 
-- **Primary**: `#e60023` (Red)
-- **Secondary**: `#00c6fb` (Blue)
-- **Background**: Gradient from `#ff7e5f` to `#feb47b`
-- **Text**: `#333` (Dark Gray)
-- **Accent**: `#f5b301` (Gold)
+- **Primary**: `#4A90A4` (Soft Teal)
+- **Secondary**: `#E8A87C` (Muted Coral)
+- **Accent**: `#6C9BCF` (Soft Blue)
+- **Background**: Gradient `#F8F9FA` → `#E9ECEF`
+- **Text**: `#495057` (primary), `#6C757D` (secondary), `#ADB5BD` (muted)
 
 ### Typography
 
@@ -136,6 +146,7 @@ For the best development experience:
 - Responsive grid layout
 - Animated product cards
 - User authentication integration
+- Robust price formatting via shared utilities
 
 ### Product Details (ViewMore.html)
 
@@ -148,7 +159,7 @@ For the best development experience:
 
 - Cart item management
 - Quantity controls
-- Total calculation
+- Total calculation with standardized INR conversion/formatting
 - Remove items with animation
 - Clear cart functionality
 
@@ -158,7 +169,7 @@ For the best development experience:
 - Payment details form
 - Order summary
 - Form validation
-- Order placement
+- Order placement (stores orders in localStorage)
 
 ### Order Confirmation (order-confirmation.html)
 
@@ -175,6 +186,15 @@ For the best development experience:
 - **Address Book**: Manage shipping addresses
 - **Security Settings**: Change password and preferences
 
+### Admin Dashboard (admin-dashboard.html)
+
+- Access: gated to `admin@gokart.com` (sign up/login with this email)
+- Dashboard stats: orders, customers, products, revenue
+- Products: list, search, add, delete
+- Orders: list and filter (status simulation)
+- Customers: list, export CSV
+- Inventory: stock levels, low/out-of-stock alerts, bulk CSV import, history log
+
 ## 🔧 Technical Implementation
 
 ### Local Storage
@@ -182,12 +202,15 @@ For the best development experience:
 - **Cart Data**: Stores cart items with quantities
 - **Order History**: Stores completed orders
 - **Product Cache**: Caches API products for performance
+- **Users/Session**: `users`, `currentUser`, `rememberMe`
+- **Wishlist**: per-user wishlist entries
+- **Admin**: `adminSettings`, `inventoryMovements`
 
 ### API Integration
 
 - **DummyJSON**: Fetches product data
 - **Product Images**: Uses placeholder images from API
-- **Error Handling**: Graceful fallbacks for API failures
+- **Error Handling**: Graceful fallback to cached products
 
 ### JavaScript Features
 
@@ -196,6 +219,9 @@ For the best development experience:
 - **DOM Manipulation**: Dynamic content updates
 - **Form Validation**: Client-side validation
 - **Animation Control**: CSS animation triggers
+- **Shared Utilities**: `utils.js` provides `auth`, `cart`, `ui`, `price`, `navigation`, `form`
+- **Script Order**: `utils.js` → `auth.js` → page script (per style guide)
+- **Cart Badge**: unified via `cart.updateCartBadge()` across pages
 
 ## 🎯 User Journey
 
@@ -206,6 +232,8 @@ For the best development experience:
 5. **Checkout** → Fill shipping and payment information
 6. **Confirm Order** → Review and place order
 7. **Order Confirmation** → View order details and next steps
+
+Optional (Admin): 8. **Admin Panel** → Manage products, orders, customers, and inventory
 
 ## 🚀 Performance Features
 
@@ -218,13 +246,13 @@ For the best development experience:
 
 - [x] User authentication and accounts
 - [x] Wishlist functionality
+- [x] Admin dashboard (local, gated)
+- [x] Inventory management (local, via admin)
 - [ ] Product reviews and ratings
 - [ ] Advanced filtering and sorting
 - [ ] Payment gateway integration
-- [ ] Order tracking system
+- [ ] Order tracking system (beyond simulated statuses)
 - [ ] Email notifications
-- [ ] Admin dashboard
-- [ ] Inventory management
 - [ ] Multi-language support
 
 ## 🤝 Contributing
@@ -246,3 +274,13 @@ Created with ❤️ for modern e-commerce experiences.
 ---
 
 **Happy Shopping! 🛒✨**
+
+---
+
+### Changelog (recent updates)
+
+- Standardized price conversion/formatting and cart badge updates via shared utilities
+- Fixed home page price formatting bug
+- Unified auth UI rendering through `ui.updateAuthUI()` across pages
+- Enforced admin access gating and expanded inventory tools
+- Switched asset paths to relative `Assets/...` for portability

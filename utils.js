@@ -33,10 +33,10 @@ const cart = {
     updateCartBadge() {
         const badge = document.getElementById('cartBadge');
         if (!badge) return;
-        
+
         const cartItems = this.getCart();
         const totalItems = cartItems.reduce((sum, item) => sum + (item.quantity || 1), 0);
-        
+
         if (totalItems > 0) {
             badge.textContent = totalItems;
             badge.style.display = 'inline-block';
@@ -78,8 +78,10 @@ const ui = {
         const authSection = document.getElementById('authSection');
         if (!authSection) return;
 
-        const currentUser = auth.getCurrentUser();
-        
+        const currentUser = (window.auth && window.auth.getCurrentUser)
+            ? window.auth.getCurrentUser()
+            : auth.getCurrentUser();
+
         if (currentUser) {
             // User is logged in
             authSection.innerHTML = `
@@ -192,7 +194,9 @@ const form = {
 };
 
 // Export utilities for use in other files
-window.auth = auth;
+if (!window.auth) {
+    window.auth = auth;
+}
 window.cart = cart;
 window.ui = ui;
 window.price = price;

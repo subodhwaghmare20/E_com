@@ -2,6 +2,12 @@
 // Comprehensive admin panel with product, order, customer, and inventory management
 
 document.addEventListener('DOMContentLoaded', function () {
+    // Enforce admin gating
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    if (!currentUser || currentUser.email !== 'admin@gokart.com') {
+        window.location.href = 'Home.html';
+        return;
+    }
     initializeAdminDashboard();
     setupEventListeners();
     loadDashboardData();

@@ -1,56 +1,56 @@
 document.addEventListener("DOMContentLoaded", () => {
     displayOrderSummary();
-    updateCartBadge();
+    cart.updateCartBadge();
 });
 
 function displayOrderSummary() {
     const cart = JSON.parse(localStorage.getItem("cart")) || [];
     const orderItems = document.getElementById("orderItems");
-    
+
     if (cart.length === 0) {
         window.location.href = "cart.html";
         return;
     }
-    
+
     let html = '';
     let subtotal = 0;
-    
+
     cart.forEach(item => {
-        const price = item.price ? Math.ceil(item.price * 80) : 0;
+        const inr = item.price ? price.convertToINR(item.price) : 0;
         const quantity = item.quantity || 1;
-        const itemTotal = price * quantity;
+        const itemTotal = inr * quantity;
         subtotal += itemTotal;
-        
+
         html += `
             <div class="order-item">
                 <img src="${item.thumbnail}" alt="${item.title}">
                 <div class="order-item-info">
                     <h4>${item.title}</h4>
-                    <p>Qty: ${quantity} × ₹${price}</p>
+                    <p>Qty: ${quantity} × ${price.formatINR(inr)}</p>
                 </div>
-                <div class="order-item-price">₹${itemTotal}</div>
+                <div class="order-item-price">${price.formatINR(itemTotal)}</div>
             </div>
         `;
     });
-    
+
     orderItems.innerHTML = html;
-    
+
     const shipping = 50;
     const tax = Math.round(subtotal * 0.18); // 18% tax
     const total = subtotal + shipping + tax;
-    
-    document.getElementById("subtotal").textContent = `₹${subtotal}`;
-    document.getElementById("shipping").textContent = `₹${shipping}`;
-    document.getElementById("tax").textContent = `₹${tax}`;
-    document.getElementById("total").textContent = `₹${total}`;
+
+    document.getElementById("subtotal").textContent = `${price.formatINR(subtotal)}`;
+    document.getElementById("shipping").textContent = `${price.formatINR(shipping)}`;
+    document.getElementById("tax").textContent = `${price.formatINR(tax)}`;
+    document.getElementById("total").textContent = `${price.formatINR(total)}`;
 }
 
 function validateForm() {
     const requiredFields = [
-        'firstName', 'lastName', 'email', 'phone', 'address', 
+        'firstName', 'lastName', 'email', 'phone', 'address',
         'city', 'state', 'zipCode', 'cardNumber', 'expiry', 'cvv', 'cardName'
     ];
-    
+
     for (const fieldId of requiredFields) {
         const field = document.getElementById(fieldId);
         if (!field.value.trim()) {
@@ -59,7 +59,7 @@ function validateForm() {
             return false;
         }
     }
-    
+
     // Basic email validation
     const email = document.getElementById('email').value;
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -68,7 +68,7 @@ function validateForm() {
         document.getElementById('email').focus();
         return false;
     }
-    
+
     // Basic phone validation
     const phone = document.getElementById('phone').value;
     if (phone.length < 10) {
@@ -76,7 +76,7 @@ function validateForm() {
         document.getElementById('phone').focus();
         return false;
     }
-    
+
     // Basic card validation
     const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
     if (cardNumber.length < 13 || cardNumber.length > 19) {
@@ -84,7 +84,7 @@ function validateForm() {
         document.getElementById('cardNumber').focus();
         return false;
     }
-    
+
     return true;
 }
 
@@ -92,7 +92,7 @@ function placeOrder() {
     if (!validateForm()) {
         return;
     }
-    
+
     const orderData = {
         customer: {
             firstName: document.getElementById('firstName').value,
@@ -114,15 +114,15 @@ function placeOrder() {
         orderId: generateOrderId(),
         total: calculateTotal()
     };
-    
+
     // Store order in localStorage (in a real app, this would be sent to a server)
     const orders = JSON.parse(localStorage.getItem("orders")) || [];
     orders.push(orderData);
     localStorage.setItem("orders", JSON.stringify(orders));
-    
+
     // Clear cart
     localStorage.removeItem("cart");
-    
+
     // Show success message and redirect
     alert(`Order placed successfully! Order ID: ${orderData.orderId}`);
     window.location.href = "order-confirmation.html?orderId=" + orderData.orderId;
@@ -131,11 +131,11 @@ function placeOrder() {
 function calculateTotal() {
     const cart = JSON.parse(localStorage.getItem("cart")) || [];
     const subtotal = cart.reduce((sum, item) => {
-        const price = item.price ? Math.ceil(item.price * 80) : 0;
+        const inr = item.price ? price.convertToINR(item.price) : 0;
         const quantity = item.quantity || 1;
-        return sum + (price * quantity);
+        return sum + (inr * quantity);
     }, 0);
-    
+
     const shipping = 50;
     const tax = Math.round(subtotal * 0.18);
     return subtotal + shipping + tax;
@@ -149,23 +149,7 @@ function backToCart() {
     window.location.href = "cart.html";
 }
 
-function updateCartBadge() {
-    const badge = document.getElementById('cartBadge');
-    let cart = JSON.parse(localStorage.getItem('cart')) || [];
-    let totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
-    
-    if (badge) {
-        if (totalItems > 0) {
-            badge.textContent = totalItems;
-            badge.style.display = 'inline-block';
-            badge.classList.remove('pop-badge');
-            void badge.offsetWidth;
-            badge.classList.add('pop-badge');
-        } else {
-            badge.style.display = 'none';
-        }
-    }
-}
+function updateCartBadge() { cart.updateCartBadge(); }
 
 // Listen for storage changes
-window.addEventListener('storage', updateCartBadge);
+window.addEventListener('storage', cart.updateCartBadge);

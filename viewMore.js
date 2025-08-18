@@ -23,8 +23,8 @@ document.addEventListener("DOMContentLoaded", () => {
               5 - r.rating
             )}</span>
               <span class="review-date">${new Date(
-                r.date
-              ).toLocaleDateString()}</span>
+              r.date
+            ).toLocaleDateString()}</span>
             </div>
             <div class="review-comment">${r.comment}</div>
           </div>
@@ -34,6 +34,8 @@ document.addEventListener("DOMContentLoaded", () => {
       } else {
         reviewsHtml += "<p>No reviews yet for this product.</p>";
       }
+      const inr = price.convertToINR(searchProduct.price);
+      const formatted = price.formatINR(inr);
       productDetails.innerHTML = `
         <h1>${searchProduct.title}</h1>
         <div class="product-details">
@@ -44,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <p>Description: ${searchProduct.description}</p>
             <p>Category: ${searchProduct.category}</p>
             <p>Discount: ${searchProduct.discountPercentage}%</p>
-            <p class="red">Price: ${searchProduct.price}</p>
+            <p class="red">Price: ${formatted}</p>
             <button class="btn btn-primary" id="addToCart">Add to Cart</button>
             <button class="btn btn-secondary" id="backToHome">Back to Home</button>
          </div>
@@ -70,26 +72,12 @@ document.addEventListener("DOMContentLoaded", () => {
         <h1>Product Not Found</h1>
         `;
   }
-  updateCartBadge();
+  cart.updateCartBadge();
 });
 
-function updateCartBadge() {
-  const badge = document.getElementById('cartBadge');
-  let cart = JSON.parse(localStorage.getItem('cart')) || [];
-  if (badge) {
-    if (cart.length > 0) {
-      badge.textContent = cart.length;
-      badge.style.display = 'inline-block';
-      badge.classList.remove('pop-badge');
-      void badge.offsetWidth; // trigger reflow for animation
-      badge.classList.add('pop-badge');
-    } else {
-      badge.style.display = 'none';
-    }
-  }
-}
+function updateCartBadge() { cart.updateCartBadge(); }
 
-window.addEventListener('storage', updateCartBadge);
+window.addEventListener('storage', cart.updateCartBadge);
 
 function addedToCart(product) {
   let cart = JSON.parse(localStorage.getItem('cart')) || [];

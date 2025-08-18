@@ -3,50 +3,11 @@
 document.addEventListener('DOMContentLoaded', function () {
     checkAuthAndUpdateUI();
     loadWishlist();
-    updateCartBadge();
+    cart.updateCartBadge();
 });
 
 // Check authentication status and update UI
-function checkAuthAndUpdateUI() {
-    const currentUser = auth.getCurrentUser();
-    const authSection = document.getElementById('authSection');
-
-    if (currentUser) {
-        // User is logged in
-        authSection.innerHTML = `
-            <div class="user-menu">
-                <a href="#" id="userMenuToggle"><i class="fa-solid fa-user-circle"></i> ${currentUser.firstName}</a>
-                <div class="dropdown-menu" id="userDropdown">
-                    <a href="profile.html"><i class="fa-solid fa-user"></i> My Profile</a>
-                    <a href="orders.html"><i class="fa-solid fa-shopping-bag"></i> My Orders</a>
-                    <a href="wishlist.html"><i class="fa-solid fa-heart"></i> Wishlist</a>
-                    <a href="#" onclick="logout()"><i class="fa-solid fa-sign-out-alt"></i> Logout</a>
-                </div>
-            </div>
-        `;
-
-        // Setup user menu toggle
-        const userMenuToggle = document.getElementById('userMenuToggle');
-        if (userMenuToggle) {
-            userMenuToggle.addEventListener('click', toggleUserMenu);
-        }
-
-        // Close dropdown when clicking outside
-        document.addEventListener('click', function (e) {
-            const dropdown = document.getElementById('userDropdown');
-            const toggle = document.getElementById('userMenuToggle');
-
-            if (dropdown && !dropdown.contains(e.target) && !toggle.contains(e.target)) {
-                dropdown.classList.remove('show');
-            }
-        });
-    } else {
-        // User is not logged in
-        authSection.innerHTML = `
-            <a href="login.html" id="loginLink"><i class="fa-solid fa-sign-in-alt"></i> Login</a>
-        `;
-    }
-}
+function checkAuthAndUpdateUI() { ui.updateAuthUI(); }
 
 function toggleUserMenu() {
     const dropdown = document.getElementById('userDropdown');
@@ -71,12 +32,12 @@ function loadWishlist() {
 function displayWishlist(wishlistItems) {
     const wishlistGrid = document.getElementById('wishlistGrid');
     const wishlistCount = document.getElementById('wishlistCount');
-    
+
     // Update wishlist count
     if (wishlistCount) {
         wishlistCount.textContent = wishlistItems.length;
     }
-    
+
     if (!wishlistItems || wishlistItems.length === 0) {
         wishlistGrid.innerHTML = `
             <div class="empty-wishlist">
@@ -93,7 +54,7 @@ function displayWishlist(wishlistItems) {
 
     let wishlistHtml = '';
     wishlistItems.forEach(item => {
-        const price = Math.ceil(item.price * 80);
+        const inr = price.convertToINR(item.price);
         const rating = item.rating || 0;
         const stars = '★'.repeat(Math.floor(rating)) + '☆'.repeat(5 - Math.floor(rating));
 
@@ -102,7 +63,7 @@ function displayWishlist(wishlistItems) {
                 <img src="${item.thumbnail}" alt="${item.title}" class="item-image">
                 <div class="item-details">
                     <div class="item-title">${item.title}</div>
-                    <div class="item-price">₹${price}</div>
+                    <div class="item-price">${price.formatINR(inr)}</div>
                     <div class="item-category">${item.category}</div>
                     <div class="item-rating">
                         <span class="rating-stars">${stars}</span>
@@ -151,7 +112,7 @@ function addToCart(productId) {
     }
 
     localStorage.setItem('cart', JSON.stringify(cart));
-    updateCartBadge();
+    cart.updateCartBadge();
 
     auth.showNotification('Product added to cart!', 'success');
 }
@@ -277,23 +238,7 @@ function isInWishlist(productId) {
 }
 
 // Update cart badge
-function updateCartBadge() {
-    const badge = document.getElementById('cartBadge');
-    let cart = JSON.parse(localStorage.getItem('cart')) || [];
-    let totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
-
-    if (badge) {
-        if (totalItems > 0) {
-            badge.textContent = totalItems;
-            badge.style.display = 'inline-block';
-            badge.classList.remove('pop-badge');
-            void badge.offsetWidth; // trigger reflow for animation
-            badge.classList.add('pop-badge');
-        } else {
-            badge.style.display = 'none';
-        }
-    }
-}
+function updateCartBadge() { cart.updateCartBadge(); }
 
 // Global logout function
 function logout() {

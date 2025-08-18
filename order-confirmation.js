@@ -1,27 +1,27 @@
 document.addEventListener("DOMContentLoaded", () => {
     displayOrderDetails();
-    updateCartBadge();
+    cart.updateCartBadge();
 });
 
 function displayOrderDetails() {
     const urlParams = new URLSearchParams(window.location.search);
     const orderId = urlParams.get('orderId');
-    
+
     if (!orderId) {
         window.location.href = "Home.html";
         return;
     }
-    
+
     const orders = JSON.parse(localStorage.getItem("orders")) || [];
     const order = orders.find(o => o.orderId === orderId);
-    
+
     if (!order) {
         window.location.href = "Home.html";
         return;
     }
-    
+
     const orderInfo = document.getElementById("orderInfo");
-    
+
     const orderDate = new Date(order.orderDate).toLocaleDateString('en-US', {
         year: 'numeric',
         month: 'long',
@@ -29,9 +29,9 @@ function displayOrderDetails() {
         hour: '2-digit',
         minute: '2-digit'
     });
-    
+
     const totalItems = order.items.reduce((sum, item) => sum + (item.quantity || 1), 0);
-    
+
     orderInfo.innerHTML = `
         <div class="order-info-row">
             <span class="order-info-label">Order ID:</span>
@@ -78,23 +78,7 @@ function viewOrders() {
     window.location.href = "Home.html";
 }
 
-function updateCartBadge() {
-    const badge = document.getElementById('cartBadge');
-    let cart = JSON.parse(localStorage.getItem('cart')) || [];
-    let totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
-    
-    if (badge) {
-        if (totalItems > 0) {
-            badge.textContent = totalItems;
-            badge.style.display = 'inline-block';
-            badge.classList.remove('pop-badge');
-            void badge.offsetWidth;
-            badge.classList.add('pop-badge');
-        } else {
-            badge.style.display = 'none';
-        }
-    }
-}
+function updateCartBadge() { cart.updateCartBadge(); }
 
 // Listen for storage changes
-window.addEventListener('storage', updateCartBadge);
+window.addEventListener('storage', cart.updateCartBadge);

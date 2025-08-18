@@ -10,7 +10,7 @@ function checkAuthAndUpdateUI() {
 function checkAdminAccess() {
   const currentUser = auth.getCurrentUser();
   const adminSection = document.getElementById('adminSection');
-  
+
   if (currentUser && currentUser.email === 'admin@gokart.com') {
     adminSection.style.display = 'block';
   } else {
@@ -20,36 +20,38 @@ function checkAdminAccess() {
 
 function fetchData() {
   fetch('https://dummyjson.com/products')
-    .then((res) => {
-      return res.json();
-    })
+    .then((res) => res.json())
     .then((val) => {
-      products = val.products;
+      products = (val && val.products) ? val.products : [];
       localStorage.setItem('products', JSON.stringify(products));
+      fetchProduct(products);
+    })
+    .catch(() => {
+      const cached = JSON.parse(localStorage.getItem('products')) || [];
+      products = cached;
       fetchProduct(products);
     });
 }
 
 function fetchProduct(product) {
-  console.log(product);
-  let output = "";
-  product.map((v) => {
-    let price = price.convertToINR(v.price);
+  let output = '';
+  product.forEach((v) => {
+    const inr = price.convertToINR(v.price);
+    const formatted = price.formatINR(inr);
     output += `<div class="card">
-            <img src="${v.thumbnail}" alt="" />
+            <img src="${v.thumbnail}" alt="${v.title}" />
            <div class="details">
             <h2>${v.title}</h2>
-            <h3>Price: ${price.formatINR(price)}</h3>
+            <h3>Price: ${formatted}</h3>
             <h4>Rating: ${v.rating}</h4>
             <h4>Stock: ${v.stock}</h4>
              <p class="category">${v.category}</p>
              </div>
              <button class="btn btn-primary" onclick="viewMore(${v.id})">View More</button>
-            </div>
-            
-    `;
+            </div>`;
   });
-  document.getElementById('root').innerHTML = output;
+  const root = document.getElementById('root');
+  if (root) root.innerHTML = output;
 }
 
 document.getElementById('searchProduct').addEventListener('input', (e) => {
@@ -71,15 +73,13 @@ document.getElementById('open').addEventListener('click', () => {
   window.location.href = 'cart.html';
 });
 
-function updateCartBadge() {
-  cart.updateCartBadge();
-}
+function updateCartBadge() { cart.updateCartBadge(); }
 
 // Call on load
 checkAuthAndUpdateUI();
 updateCartBadge();
 
 // Patch add to cart logic to update badge
-window.addEventListener('storage', updateCartBadge);
+window.addEventListener('storage', cart.updateCartBadge);
 
 fetchData();
