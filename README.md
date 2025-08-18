@@ -153,7 +153,7 @@ Admin access:
 - Detailed product information
 - Product images and descriptions
 - Add to cart functionality
-- Customer reviews section
+- Reviews & Ratings: add reviews, compute average rating, star display
 
 ### Shopping Cart (cart.html)
 
@@ -248,7 +248,7 @@ Optional (Admin): 8. **Admin Panel** → Manage products, orders, customers, and
 - [x] Wishlist functionality
 - [x] Admin dashboard (local, gated)
 - [x] Inventory management (local, via admin)
-- [ ] Product reviews and ratings
+- [x] Product reviews and ratings
 - [ ] Advanced filtering and sorting
 - [ ] Payment gateway integration
 - [ ] Order tracking system (beyond simulated statuses)

@@ -410,25 +410,25 @@ a:hover {
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, #e60023 0%, #ff4757 100%);
+    background: linear-gradient(135deg, #4A90A4 0%, #6C9BCF 100%);
     color: white;
-    box-shadow: 0 4px 15px rgba(230, 0, 35, 0.3);
+    box-shadow: 0 4px 15px rgba(74, 144, 164, 0.25);
 }
 
 .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(230, 0, 35, 0.4);
+    box-shadow: 0 6px 20px rgba(108, 155, 207, 0.35);
 }
 
 .btn-secondary {
-    background: linear-gradient(135deg, #00c6fb 0%, #005bea 100%);
+    background: linear-gradient(135deg, #6C757D 0%, #ADB5BD 100%);
     color: white;
-    box-shadow: 0 4px 15px rgba(0, 198, 251, 0.3);
+    box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
 }
 
 .btn-secondary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0, 198, 251, 0.4);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
 }
 
 .btn-danger {

@@ -106,7 +106,7 @@ nav {
 }
 
 .box a:hover {
-    color: #00c6fb;
+    color: #4A90A4;
 }
 
 /* User Menu */
@@ -116,12 +116,12 @@ nav {
 
 .user-menu a {
     font-size: 1.1rem;
-    color: #e60023;
+    color: #4A90A4;
     transition: color 0.3s;
 }
 
 .user-menu a:hover {
-    color: #00c6fb;
+    color: #6C9BCF;
 }
 
 .dropdown-menu {
@@ -151,12 +151,12 @@ nav {
     display: flex;
     align-items: center;
     padding: 12px 16px;
-    color: #333;
+    color: #495057;
     text-decoration: none;
     font-size: 0.9rem;
     font-weight: 500;
     transition: background-color 0.3s;
-    border-bottom: 1px solid rgba(230, 0, 35, 0.1);
+    border-bottom: 1px solid rgba(74, 144, 164, 0.1);
 }
 
 .dropdown-menu a:last-child {
@@ -164,8 +164,8 @@ nav {
 }
 
 .dropdown-menu a:hover {
-    background: rgba(230, 0, 35, 0.1);
-    color: #e60023;
+    background: rgba(74, 144, 164, 0.08);
+    color: #4A90A4;
 }
 
 .dropdown-menu a i {
@@ -199,7 +199,7 @@ nav {
 }
 
 .wishlist-header h1 {
-    color: #333;
+    color: #4A90A4;
     font-size: 2.5rem;
     font-weight: 700;
     margin-bottom: 0.5rem;
@@ -211,7 +211,7 @@ nav {
 }
 
 .wishlist-header i {
-    color: #e60023;
+    color: #6C9BCF;
     margin-right: 0.5rem;
 }
 
@@ -278,15 +278,15 @@ nav {
 }
 
 .btn-primary {
-    background: linear-gradient(90deg, #e60023 60%, #00c6fb 100%);
+    background: linear-gradient(135deg, #4A90A4 0%, #6C9BCF 100%);
     color: white;
-    box-shadow: 0 4px 16px #e6002340;
+    box-shadow: 0 4px 16px rgba(74, 144, 164, 0.25);
 }
 
 .btn-secondary {
-    background: linear-gradient(90deg, #666 60%, #999 100%);
+    background: linear-gradient(135deg, #6C757D 0%, #ADB5BD 100%);
     color: white;
-    box-shadow: 0 4px 16px rgba(102, 102, 102, 0.25);
+    box-shadow: 0 4px 16px rgba(108, 117, 125, 0.25);
 }
 
 .btn-primary:hover,
@@ -332,7 +332,7 @@ nav {
     left: 0;
     right: 0;
     height: 4px;
-    background: linear-gradient(90deg, #e60023 0%, #00c6fb 100%);
+    background: linear-gradient(90deg, #4A90A4 0%, #6C9BCF 100%);
 }
 
 .item-image {
@@ -363,7 +363,7 @@ nav {
 .item-price {
     font-size: 1.3rem;
     font-weight: 700;
-    color: #e60023;
+    color: #4A90A4;
     margin-bottom: 0.5rem;
 }
 
@@ -412,9 +412,9 @@ nav {
 }
 
 .add-to-cart-btn {
-    background: linear-gradient(135deg, #e60023 0%, #00c6fb 100%);
+    background: linear-gradient(135deg, #4A90A4 0%, #6C9BCF 100%);
     color: white;
-    box-shadow: 0 4px 15px rgba(230, 0, 35, 0.3);
+    box-shadow: 0 4px 15px rgba(74, 144, 164, 0.25);
 }
 
 .add-to-cart-btn:hover {
@@ -424,14 +424,14 @@ nav {
 
 .remove-btn {
     background: rgba(255, 255, 255, 0.8);
-    color: #666;
-    border: 2px solid rgba(230, 0, 35, 0.2);
+    color: #495057;
+    border: 2px solid rgba(74, 144, 164, 0.2);
 }
 
 .remove-btn:hover {
     background: rgba(255, 255, 255, 0.95);
-    border-color: #e60023;
-    color: #e60023;
+    border-color: #4A90A4;
+    color: #4A90A4;
     transform: translateY(-2px);
 }
 

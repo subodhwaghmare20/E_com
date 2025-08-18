@@ -106,7 +106,7 @@ nav {
 }
 
 .box a:hover {
-    color: #00c6fb;
+    color: #4A90A4;
 }
 
 /* User Menu */
@@ -119,15 +119,15 @@ nav {
     align-items: center;
     gap: 8px;
     font-size: 1.1rem;
-    color: #e60023;
+    color: #4A90A4;
     transition: all 0.3s;
     padding: 8px 12px;
     border-radius: 8px;
 }
 
 .user-menu a:hover {
-    color: #00c6fb;
-    background: rgba(230, 0, 35, 0.1);
+    color: #6C9BCF;
+    background: rgba(108, 155, 207, 0.1);
 }
 
 .user-name {
@@ -164,14 +164,14 @@ nav {
     align-items: center;
     gap: 10px;
     padding: 16px;
-    border-bottom: 1px solid rgba(230, 0, 35, 0.1);
-    background: rgba(230, 0, 35, 0.05);
+    border-bottom: 1px solid rgba(74, 144, 164, 0.1);
+    background: rgba(74, 144, 164, 0.06);
     border-radius: 12px 12px 0 0;
 }
 
 .dropdown-header i {
     font-size: 1.2rem;
-    color: #e60023;
+    color: #4A90A4;
 }
 
 .dropdown-header span {
@@ -184,23 +184,23 @@ nav {
     display: flex;
     align-items: center;
     padding: 12px 16px;
-    color: #333;
+    color: #495057;
     text-decoration: none;
     font-size: 0.9rem;
     font-weight: 500;
     transition: background-color 0.3s;
-    border-bottom: 1px solid rgba(230, 0, 35, 0.1);
+    border-bottom: 1px solid rgba(74, 144, 164, 0.1);
 }
 
 .dropdown-menu a.active {
-    background: rgba(230, 0, 35, 0.1);
-    color: #e60023;
+    background: rgba(74, 144, 164, 0.08);
+    color: #4A90A4;
     font-weight: 600;
 }
 
 .dropdown-menu a:hover {
-    background: rgba(230, 0, 35, 0.1);
-    color: #e60023;
+    background: rgba(74, 144, 164, 0.08);
+    color: #4A90A4;
 }
 
 .dropdown-menu a i {
@@ -210,7 +210,7 @@ nav {
 
 .dropdown-divider {
     height: 1px;
-    background: rgba(230, 0, 35, 0.1);
+    background: rgba(74, 144, 164, 0.1);
     margin: 8px 0;
 }
 
@@ -240,7 +240,7 @@ nav {
 }
 
 .profile-header h1 {
-    color: #333;
+    color: #4A90A4;
     font-size: 2.5rem;
     font-weight: 700;
     margin-bottom: 0.5rem;
@@ -252,7 +252,7 @@ nav {
 }
 
 .profile-header i {
-    color: #e60023;
+    color: #6C9BCF;
     margin-right: 0.5rem;
 }
 
@@ -299,14 +299,14 @@ nav {
 }
 
 .nav-item:hover {
-    background: rgba(230, 0, 35, 0.1);
-    color: #e60023;
+    background: rgba(74, 144, 164, 0.08);
+    color: #4A90A4;
 }
 
 .nav-item.active {
-    background: linear-gradient(135deg, #e60023 0%, #00c6fb 100%);
+    background: linear-gradient(135deg, #4A90A4 0%, #6C9BCF 100%);
     color: white;
-    box-shadow: 0 4px 15px rgba(230, 0, 35, 0.3);
+    box-shadow: 0 4px 15px rgba(74, 144, 164, 0.25);
 }
 
 .nav-item i {
@@ -351,7 +351,7 @@ nav {
 }
 
 .profile-card h2 {
-    color: #333;
+    color: #495057;
     font-size: 1.5rem;
     font-weight: 700;
     margin-bottom: 1.5rem;
@@ -378,7 +378,7 @@ nav {
 .form-group label {
     display: block;
     margin-bottom: 0.5rem;
-    color: #333;
+    color: #495057;
     font-weight: 600;
     font-size: 0.9rem;
 }
@@ -387,7 +387,7 @@ nav {
 .form-group select {
     width: 100%;
     padding: 12px 15px;
-    border: 2px solid rgba(230, 0, 35, 0.2);
+    border: 2px solid rgba(74, 144, 164, 0.2);
     border-radius: 12px;
     background: rgba(255, 255, 255, 0.8);
     font-size: 1rem;
@@ -398,20 +398,20 @@ nav {
 .form-group input:focus,
 .form-group select:focus {
     outline: none;
-    border-color: #00c6fb;
-    box-shadow: 0 0 0 3px rgba(0, 198, 251, 0.1);
+    border-color: #6C9BCF;
+    box-shadow: 0 0 0 3px rgba(108, 155, 207, 0.1);
     background: rgba(255, 255, 255, 0.95);
 }
 
 .form-group input[readonly] {
-    background: rgba(230, 0, 35, 0.1);
+    background: rgba(108, 155, 207, 0.08);
     color: #666;
 }
 
 /* Buttons */
 .btn-primary,
 .btn-secondary {
-    background: linear-gradient(135deg, #e60023 0%, #00c6fb 100%);
+    background: linear-gradient(135deg, #4A90A4 0%, #6C9BCF 100%);
     color: white;
     border: none;
     padding: 12px 24px;
@@ -420,7 +420,7 @@ nav {
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s;
-    box-shadow: 0 4px 15px rgba(230, 0, 35, 0.3);
+    box-shadow: 0 4px 15px rgba(74, 144, 164, 0.25);
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -429,13 +429,13 @@ nav {
 .btn-primary:hover,
 .btn-secondary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(230, 0, 35, 0.4);
+    box-shadow: 0 6px 20px rgba(108, 155, 207, 0.3);
 }
 
 .btn-secondary {
     background: rgba(255, 255, 255, 0.8);
-    color: #333;
-    border: 2px solid rgba(230, 0, 35, 0.2);
+    color: #495057;
+    border: 2px solid rgba(74, 144, 164, 0.2);
 }
 
 .btn-secondary:hover {
@@ -451,7 +451,7 @@ nav {
 
 .address-item {
     background: rgba(255, 255, 255, 0.8);
-    border: 2px solid rgba(230, 0, 35, 0.1);
+    border: 2px solid rgba(74, 144, 164, 0.12);
     border-radius: 12px;
     padding: 1.5rem;
     margin-bottom: 1rem;
@@ -459,8 +459,8 @@ nav {
 }
 
 .address-item:hover {
-    border-color: #e60023;
-    box-shadow: 0 4px 15px rgba(230, 0, 35, 0.1);
+    border-color: #6C9BCF;
+    box-shadow: 0 4px 15px rgba(108, 155, 207, 0.15);
 }
 
 .address-header {
@@ -492,8 +492,8 @@ nav {
 }
 
 .address-actions button:hover {
-    background: rgba(230, 0, 35, 0.1);
-    color: #e60023;
+    background: rgba(74, 144, 164, 0.08);
+    color: #4A90A4;
 }
 
 .address-details {
@@ -529,7 +529,7 @@ nav {
 .checkmark {
     width: 20px;
     height: 20px;
-    border: 2px solid #e60023;
+    border: 2px solid #4A90A4;
     border-radius: 4px;
     margin-right: 12px;
     position: relative;
@@ -537,7 +537,7 @@ nav {
 }
 
 .checkbox-container input[type="checkbox"]:checked+.checkmark {
-    background: #e60023;
+    background: #4A90A4;
 }
 
 .checkbox-container input[type="checkbox"]:checked+.checkmark::after {

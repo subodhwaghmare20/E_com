@@ -43,7 +43,7 @@ function fetchProduct(product) {
            <div class="details">
             <h2>${v.title}</h2>
             <h3>Price: ${formatted}</h3>
-            <h4>Rating: ${v.rating}</h4>
+            <h4>Rating: ${v.rating} ${renderStars(v.rating)}</h4>
             <h4>Stock: ${v.stock}</h4>
              <p class="category">${v.category}</p>
              </div>
@@ -52,6 +52,11 @@ function fetchProduct(product) {
   });
   const root = document.getElementById('root');
   if (root) root.innerHTML = output;
+}
+
+function renderStars(ratingValue) {
+  const rounded = Math.round(Number(ratingValue) || 0);
+  return '★'.repeat(rounded) + '☆'.repeat(5 - rounded);
 }
 
 document.getElementById('searchProduct').addEventListener('input', (e) => {
