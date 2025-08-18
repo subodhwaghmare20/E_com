@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
-  let productId = localStorage.getItem("productId");
-  let products = JSON.parse(localStorage.getItem("products"));
-  let productDetails = document.getElementById("productDetails");
+  let productId = localStorage.getItem('productId');
+  let products = JSON.parse(localStorage.getItem('products'));
+  let productDetails = document.getElementById('productDetails');
   if (products && productId) {
     let searchProduct = products.find((v) => {
       return v.id == productId;
@@ -45,19 +45,19 @@ document.addEventListener("DOMContentLoaded", () => {
             <p>Category: ${searchProduct.category}</p>
             <p>Discount: ${searchProduct.discountPercentage}%</p>
             <p class="red">Price: ${searchProduct.price}</p>
-            <button class="btn" id="addToCart">Add to Cart</button>
-            <button class="btn" id="backToHome">Back to Home</button>
+            <button class="btn btn-primary" id="addToCart">Add to Cart</button>
+            <button class="btn btn-secondary" id="backToHome">Back to Home</button>
          </div>
         </div>
         <section>
         ${reviewsHtml}
         </section>
         `;
-      document.getElementById("addToCart").addEventListener("click", () => {
+      document.getElementById('addToCart').addEventListener('click', () => {
         addedToCart(searchProduct);
       });
-      document.getElementById("backToHome").addEventListener("click", () => {
-        window.location.href = "Home.html";
+      document.getElementById('backToHome').addEventListener('click', () => {
+        window.location.href = 'Home.html';
       });
     } else {
       productDetails.innerHTML = `
@@ -74,27 +74,27 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function updateCartBadge() {
-  const badge = document.getElementById("cartBadge");
-  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const badge = document.getElementById('cartBadge');
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
   if (badge) {
     if (cart.length > 0) {
       badge.textContent = cart.length;
-      badge.style.display = "inline-block";
-      badge.classList.remove("pop-badge");
+      badge.style.display = 'inline-block';
+      badge.classList.remove('pop-badge');
       void badge.offsetWidth; // trigger reflow for animation
-      badge.classList.add("pop-badge");
+      badge.classList.add('pop-badge');
     } else {
-      badge.style.display = "none";
+      badge.style.display = 'none';
     }
   }
 }
 
-window.addEventListener("storage", updateCartBadge);
+window.addEventListener('storage', updateCartBadge);
 
 function addedToCart(product) {
-  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
   cart.push(product);
-  localStorage.setItem("cart", JSON.stringify(cart));
+  localStorage.setItem('cart', JSON.stringify(cart));
   updateCartBadge();
-  alert("Product added to cart successfully!");
+  alert('Product added to cart successfully!');
 }
