@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Go Kart - Admin Dashboard</title>
+    <link rel="shortcut icon" href="./Assets/ChatGPT Image Jun 23, 2025, 12_35_48 PM.png" type="image/x-icon">
+    <link rel="stylesheet" href="admin-dashboard.css">
+</head>
+
+<body>
+    <div class="admin-container">
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="/Assets/file_00000000f958622f8f643781e06f477c.png" alt="Go Kart Logo">
+                    <h2>Admin Panel</h2>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-tab="dashboard">
+                        <a href="#dashboard">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-tab="products">
+                        <a href="#products">
+                            <i class="fa-solid fa-box"></i>
+                            <span>Products</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-tab="orders">
+                        <a href="#orders">
+                            <i class="fa-solid fa-shopping-bag"></i>
+                            <span>Orders</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-tab="customers">
+                        <a href="#customers">
+                            <i class="fa-solid fa-users"></i>
+                            <span>Customers</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-tab="inventory">
+                        <a href="#inventory">
+                            <i class="fa-solid fa-warehouse"></i>
+                            <span>Inventory</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-tab="analytics">
+                        <a href="#analytics">
+                            <i class="fa-solid fa-chart-bar"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-tab="settings">
+                        <a href="#settings">
+                            <i class="fa-solid fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary" onclick="logout()">
+                    <i class="fa-solid fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="admin-main">
+            <!-- Top Header -->
+            <header class="admin-header">
+                <div class="header-left">
+                    <button class="sidebar-toggle" id="sidebarToggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <div class="admin-user">
+                        <img src="https://via.placeholder.com/40x40/4A90A4/FFFFFF?text=A" alt="Admin"
+                            class="admin-avatar">
+                        <span class="admin-name">Admin User</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="admin-content">
+                <!-- Dashboard Tab -->
+                <div class="tab-content active" id="dashboard">
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fa-solid fa-shopping-cart"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalOrders">0</h3>
+                                <p>Total Orders</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalCustomers">0</h3>
+                                <p>Total Customers</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fa-solid fa-box"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalProducts">0</h3>
+                                <p>Total Products</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fa-solid fa-indian-rupee-sign"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalRevenue">₹0</h3>
+                                <p>Total Revenue</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-charts">
+                        <div class="chart-container">
+                            <h3>Recent Orders</h3>
+                            <div id="recentOrdersList"></div>
+                        </div>
+                        <div class="chart-container">
+                            <h3>Top Products</h3>
+                            <div id="topProductsList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Tab -->
+                <div class="tab-content" id="products">
+                    <div class="tab-header">
+                        <h2>Product Management</h2>
+                        <button class="btn btn-primary" onclick="openAddProductModal()">
+                            <i class="fa-solid fa-plus"></i> Add Product
+                        </button>
+                    </div>
+
+                    <div class="products-filters">
+                        <input type="text" id="productSearch" placeholder="Search products..." class="search-input">
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="">All Categories</option>
+                        </select>
+                        <button class="btn btn-secondary" onclick="refreshProducts()">
+                            <i class="fa-solid fa-refresh"></i> Refresh
+                        </button>
+                    </div>
+
+                    <div class="products-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTableBody">
+                                <!-- Products will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Orders Tab -->
+                <div class="tab-content" id="orders">
+                    <div class="tab-header">
+                        <h2>Order Management</h2>
+                        <div class="order-filters">
+                            <select id="orderStatusFilter" class="filter-select">
+                                <option value="">All Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="processing">Processing</option>
+                                <option value="shipped">Shipped</option>
+                                <option value="delivered">Delivered</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                            <input type="date" id="orderDateFilter" class="date-input">
+                            <button class="btn btn-secondary" onclick="refreshOrders()">
+                                <i class="fa-solid fa-refresh"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="orders-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Items</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody">
+                                <!-- Orders will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Customers Tab -->
+                <div class="tab-content" id="customers">
+                    <div class="tab-header">
+                        <h2>Customer Management</h2>
+                        <button class="btn btn-primary" onclick="exportCustomers()">
+                            <i class="fa-solid fa-download"></i> Export
+                        </button>
+                    </div>
+
+                    <div class="customers-filters">
+                        <input type="text" id="customerSearch" placeholder="Search customers..." class="search-input">
+                        <select id="customerStatusFilter" class="filter-select">
+                            <option value="">All Customers</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+
+                    <div class="customers-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Orders</th>
+                                    <th>Total Spent</th>
+                                    <th>Joined</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customersTableBody">
+                                <!-- Customers will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Inventory Tab -->
+                <div class="tab-content" id="inventory">
+                    <div class="tab-header">
+                        <h2>Inventory Management</h2>
+                        <button class="btn btn-primary" onclick="openInventoryModal()">
+                            <i class="fa-solid fa-plus"></i> Add Stock
+                        </button>
+                    </div>
+
+                    <div class="inventory-alerts">
+                        <div class="alert alert-warning" id="lowStockAlert">
+                            <i class="fa-solid fa-exclamation-triangle"></i>
+                            <span id="lowStockCount">0</span> products are running low on stock
+                        </div>
+                        <div class="alert alert-danger" id="outOfStockAlert">
+                            <i class="fa-solid fa-times-circle"></i>
+                            <span id="outOfStockCount">0</span> products are out of stock
+                        </div>
+                    </div>
+
+                    <div class="inventory-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Current Stock</th>
+                                    <th>Min Stock</th>
+                                    <th>Last Updated</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventoryTableBody">
+                                <!-- Inventory will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Analytics Tab -->
+                <div class="tab-content" id="analytics">
+                    <div class="tab-header">
+                        <h2>Analytics & Reports</h2>
+                        <div class="date-range">
+                            <input type="date" id="startDate" class="date-input">
+                            <span>to</span>
+                            <input type="date" id="endDate" class="date-input">
+                            <button class="btn btn-primary" onclick="generateReport()">
+                                <i class="fa-solid fa-chart-line"></i> Generate Report
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="analytics-grid">
+                        <div class="chart-container">
+                            <h3>Sales Overview</h3>
+                            <div id="salesChart" class="chart-placeholder">
+                                <p>Sales chart will be displayed here</p>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <h3>Top Categories</h3>
+                            <div id="categoryChart" class="chart-placeholder">
+                                <p>Category chart will be displayed here</p>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <h3>Customer Growth</h3>
+                            <div id="customerChart" class="chart-placeholder">
+                                <p>Customer growth chart will be displayed here</p>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <h3>Revenue Trends</h3>
+                            <div id="revenueChart" class="chart-placeholder">
+                                <p>Revenue chart will be displayed here</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div class="tab-content" id="settings">
+                    <div class="tab-header">
+                        <h2>Admin Settings</h2>
+                    </div>
+
+                    <div class="settings-grid">
+                        <div class="settings-card">
+                            <h3>General Settings</h3>
+                            <form id="generalSettingsForm">
+                                <div class="form-group">
+                                    <label for="siteName">Site Name</label>
+                                    <input type="text" id="siteName" value="Go Kart" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="adminEmail">Admin Email</label>
+                                    <input type="email" id="adminEmail" value="admin@gokart.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="currency">Currency</label>
+                                    <select id="currency">
+                                        <option value="INR" selected>Indian Rupee (₹)</option>
+                                        <option value="USD">US Dollar ($)</option>
+                                        <option value="EUR">Euro (€)</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                            </form>
+                        </div>
+
+                        <div class="settings-card">
+                            <h3>Notification Settings</h3>
+                            <form id="notificationSettingsForm">
+                                <div class="form-group">
+                                    <label class="checkbox-container">
+                                        <input type="checkbox" id="orderNotifications" checked>
+                                        <span class="checkmark"></span>
+                                        Order notifications
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label class="checkbox-container">
+                                        <input type="checkbox" id="stockNotifications" checked>
+                                        <span class="checkmark"></span>
+                                        Low stock alerts
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label class="checkbox-container">
+                                        <input type="checkbox" id="customerNotifications">
+                                        <span class="checkmark"></span>
+                                        Customer activity alerts
+                                    </label>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div class="modal" id="addProductModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Product</h3>
+                <button class="modal-close" onclick="closeModal('addProductModal')">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+            </div>
+            <form id="addProductForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productName">Product Name</label>
+                        <input type="text" id="productName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productCategory">Category</label>
+                        <select id="productCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="clothing">Clothing</option>
+                            <option value="books">Books</option>
+                            <option value="home">Home & Garden</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productPrice">Price (USD)</label>
+                        <input type="number" id="productPrice" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productStock">Stock Quantity</label>
+                        <input type="number" id="productStock" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="productDescription">Description</label>
+                    <textarea id="productDescription" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="productImage">Image URL</label>
+                    <input type="url" id="productImage" placeholder="https://example.com/image.jpg">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary"
+                        onclick="closeModal('addProductModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Inventory Modal -->
+    <div class="modal" id="inventoryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Update Inventory</h3>
+                <button class="modal-close" onclick="closeModal('inventoryModal')">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+            </div>
+            <form id="inventoryForm">
+                <div class="form-group">
+                    <label for="inventoryProduct">Product</label>
+                    <select id="inventoryProduct" required>
+                        <option value="">Select Product</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="inventoryQuantity">Quantity to Add</label>
+                        <input type="number" id="inventoryQuantity" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="inventoryMinStock">Minimum Stock Level</label>
+                        <input type="number" id="inventoryMinStock" value="10">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary"
+                        onclick="closeModal('inventoryModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Update Inventory</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="utils.js"></script>
+    <script src="admin-dashboard.js"></script>
+</body>
+
+</html>

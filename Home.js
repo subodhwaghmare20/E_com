@@ -3,6 +3,19 @@ let products = [];
 // Check authentication status and update UI
 function checkAuthAndUpdateUI() {
   ui.updateAuthUI();
+  checkAdminAccess();
+}
+
+// Check if user has admin access
+function checkAdminAccess() {
+  const currentUser = auth.getCurrentUser();
+  const adminSection = document.getElementById('adminSection');
+  
+  if (currentUser && currentUser.email === 'admin@gokart.com') {
+    adminSection.style.display = 'block';
+  } else {
+    adminSection.style.display = 'none';
+  }
 }
 
 function fetchData() {
