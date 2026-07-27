@@ -41,7 +41,7 @@ function displayOrders(orders) {
                 <i class="fa-solid fa-shopping-bag"></i>
                 <h3>No orders yet</h3>
                 <p>Start shopping to see your order history here!</p>
-                <a href="Home.html" class="btn-primary">
+                <a href="index.html" class="btn-primary">
                     <i class="fa-solid fa-shopping-cart"></i> Start Shopping
                 </a>
             </div>
