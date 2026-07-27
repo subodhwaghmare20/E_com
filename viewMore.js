@@ -75,7 +75,7 @@ function renderProductDetails(product) {
     addedToCart(product);
   });
   document.getElementById('backToHome').addEventListener('click', () => {
-    window.location.href = 'Home.html';
+    window.location.href = 'index.html';
   });
 
   const reviewForm = document.getElementById('reviewForm');
