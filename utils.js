@@ -18,7 +18,7 @@ const auth = {
     logout() {
         localStorage.removeItem('currentUser');
         localStorage.removeItem('rememberMe');
-        window.location.href = 'Home.html';
+        window.location.href = 'index.html';
     }
 };
 
@@ -155,9 +155,9 @@ const navigation = {
         window.history.back();
     },
 
-    // Go home
-    goHome() {
-        window.location.href = 'Home.html';
+    // Go index
+    goindex() {
+        window.location.href = 'index.html';
     }
 };
 
