@@ -44,7 +44,7 @@ function displayWishlist(wishlistItems) {
                 <i class="fa-solid fa-heart"></i>
                 <h3>Your wishlist is empty</h3>
                 <p>Start adding products to your wishlist to see them here!</p>
-                <a href="Home.html" class="btn-primary">
+                <a href="index.html" class="btn-primary">
                     <i class="fa-solid fa-shopping-cart"></i> Start Shopping
                 </a>
             </div>
