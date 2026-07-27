@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
 function checkAuthStatus() {
     const currentUser = JSON.parse(localStorage.getItem('currentUser'));
     if (currentUser && window.location.pathname.includes('login.html')) {
-        window.location.href = 'Home.html';
+        window.location.href = 'index.html';
     }
 }
 
@@ -102,9 +102,9 @@ function handleLogin(e) {
 
     showNotification('Login successful! Welcome back, ' + user.firstName, 'success');
 
-    // Redirect to home page
+    // Redirect to index page
     setTimeout(() => {
-        window.location.href = 'Home.html';
+        window.location.href = 'index.html';
     }, 1500);
 }
 
@@ -198,9 +198,9 @@ function handleSignup(e) {
 
     showNotification('Account created successfully! Welcome to Go Kart, ' + firstName, 'success');
 
-    // Redirect to home page
+    // Redirect to index page
     setTimeout(() => {
-        window.location.href = 'Home.html';
+        window.location.href = 'index.html';
     }, 1500);
 }
 
@@ -403,7 +403,7 @@ function logout() {
     localStorage.removeItem('rememberMe');
     showNotification('Logged out successfully', 'success');
     setTimeout(() => {
-        window.location.href = 'Home.html';
+        window.location.href = 'index.html';
     }, 1000);
 }
 
