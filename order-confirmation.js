@@ -8,7 +8,7 @@ function displayOrderDetails() {
     const orderId = urlParams.get('orderId');
 
     if (!orderId) {
-        window.location.href = "Home.html";
+        window.location.href = "index.html";
         return;
     }
 
@@ -16,7 +16,7 @@ function displayOrderDetails() {
     const order = orders.find(o => o.orderId === orderId);
 
     if (!order) {
-        window.location.href = "Home.html";
+        window.location.href = "index.html";
         return;
     }
 
@@ -69,13 +69,13 @@ function displayOrderDetails() {
 }
 
 function continueShopping() {
-    window.location.href = "Home.html";
+    window.location.href = "index.html";
 }
 
 function viewOrders() {
     // In a real app, this would navigate to an orders page
     alert("Orders page feature coming soon!");
-    window.location.href = "Home.html";
+    window.location.href = "index.html";
 }
 
 function updateCartBadge() { cart.updateCartBadge(); }
