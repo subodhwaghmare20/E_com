@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // Enforce admin gating
     const currentUser = JSON.parse(localStorage.getItem('currentUser'));
     if (!currentUser || currentUser.email !== 'admin@gokart.com') {
-        window.location.href = 'Home.html';
+        window.location.href = 'index.html';
         return;
     }
     initializeAdminDashboard();
@@ -1327,7 +1327,7 @@ function getNotificationIcon(type) {
 function logout() {
     if (confirm('Are you sure you want to logout?')) {
         localStorage.removeItem('currentUser');
-        window.location.href = 'Home.html';
+        window.location.href = 'index.html';
     }
 }
 
